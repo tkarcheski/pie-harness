@@ -18,7 +18,7 @@ Ship only a few optional example agents. Keep the core usable after a user remov
 
 Continue the current task when a new request arrives. Pause, cancel or replace it when the owner explicitly asks. If the requests conflict, ask about the affected step and continue independent work.
 
-Assign an independent request to an available sub-agent. If the team is busy, use an existing issue or create a follow-up issue. Record the result to deliver, acceptance check, responsible agent and any dependency. Give the owner the issue link, active task and verification status.
+Assign an independent request to an available sub-agent. If the team is busy, use an existing issue or create a follow-up issue in the repository that owns the work. Record the result to deliver, acceptance check, responsible agent and any dependency. Link related issues when they share a dependency. Give the owner the issue link, active task and verification status.
 
 ## Select the next task
 
@@ -33,4 +33,4 @@ When a session or thread closes, ask one multiple-choice question. Use the same 
 
 Use actual candidates and explain the tradeoffs. Recommend an option when evidence supports it. Queue or assign each selection. Continue approved work while the owner decides.
 
-A maintenance agent can handle ordinary Git and issue cleanup. Before removing a worktree or branch, check for local changes, unmerged commits, open pull requests and live deployments. Age is a reason to inspect an item. Work within the approved cleanup scope. Ask before deleting work whose ownership or use is unclear.
+The assigned maintenance agent can handle ordinary Git and issue cleanup. Before removing a worktree or branch, check for local changes, unmerged commits, open pull requests and live deployments. Age is a reason to inspect an item. Work within the approved cleanup scope. Ask before deleting work whose ownership or use is unclear. Before closing an issue, link the verification evidence or the issue it duplicates.
