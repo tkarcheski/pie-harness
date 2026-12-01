@@ -32,15 +32,18 @@ export class ServiceIntents {
       throw Error('This request already belongs to another preview.');
     return row;
   }
-  select(id,scope,decision,now=Date.now()) {
+  select(id,scope,decision,currentRevision,now=Date.now()) {
     if (!['confirm','cancel'].includes(decision)) throw Error('Unknown service decision.');
+    if (!Number.isSafeInteger(currentRevision) || currentRevision<1) throw Error('The current service revision is required.');
     this.db.exec('BEGIN IMMEDIATE');
     try {
       const row=this.db.prepare('SELECT * FROM service_intents WHERE id=?').get(id);
       if (!row || !sameTarget(row,scope)) throw Error('This service preview does not belong to this interaction.');
       let authorized=false;
       if (row.state==='preview') {
-        row.state=row.expires<=now ? 'expired' : decision==='confirm' ? 'claimed' : 'canceled';
+        if (row.expires<=now) row.state='expired';
+        else if (decision==='cancel') row.state='canceled';
+        else row.state=row.revision===currentRevision ? 'claimed' : 'stale';
         this.db.prepare('UPDATE service_intents SET state=? WHERE id=?').run(row.state,id);
         authorized=row.state==='claimed';
       }
