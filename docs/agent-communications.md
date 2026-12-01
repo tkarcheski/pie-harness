@@ -62,4 +62,6 @@ Binding starts at the current end of each transcript. The bridge saves the remot
 2. Run `discord-status` to get the pending ID. Inspect the actual Discord room.
 3. Run `discord-reconcile` with that ID and `observed` or `confirmed-absent`. Only a verified absence releases the message for retry.
 
+For operator slash commands, see [Discord commands for a node agent](node-commands.md).
+
 [Discord bot installation](https://discord.com/developers/docs/quick-start/getting-started) · [Channel permissions](https://docs.discord.com/developers/topics/permissions) · [Message API](https://docs.discord.com/developers/resources/message) · [Rate limits](https://docs.discord.com/developers/topics/rate-limits)
